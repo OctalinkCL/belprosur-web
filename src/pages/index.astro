@@ -1,0 +1,161 @@
+---
+import Button from '../components/Button.astro';
+import Chip from '../components/Chip.astro';
+import Icon from '../components/Icon.astro';
+import IndustryRail from '../components/IndustryRail.astro';
+import ProductFilter from '../components/ProductFilter.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { copy, industries } from '../data/copy';
+import { images, lineImages } from '../data/images';
+import { whatsappUrl } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+
+const steps = [
+  { icon: 'search', style: 'bg-sky lg:rotate-[.6deg]' },
+  { icon: 'chat', style: 'bg-accent lg:-rotate-[.6deg]' },
+  { icon: 'truck', style: 'bg-navy text-white lg:rotate-[.6deg]' },
+] as const;
+const section = 'mt-20 lg:mt-[120px]';
+---
+
+<Layout {...copy.seo} final={{ ...copy.final, href: whatsappUrl() }}>
+  <section class="wrap grid gap-3 lg:grid-cols-[571fr_729fr] lg:gap-5">
+    <div class="flex flex-col justify-between gap-8 rounded-[20px] bg-navy p-5 text-white lg:min-h-[609px] lg:p-[30px]">
+      <div class="flex flex-col gap-4 lg:gap-6">
+        <Chip>{copy.hero.chip}</Chip>
+        <h1 class="text-[38px]/[40px] font-medium tracking-[-1px] text-balance lg:text-[48px]/[50px] xl:text-[64px]/[64px]">{copy.hero.title}</h1>
+        <p class="max-w-[400px] text-[16px]/[24px] text-white/85">{copy.hero.text}</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 max-lg:flex-col max-lg:items-start">
+        <Button href={whatsappUrl()}>{copy.cta}</Button>
+        <Button variant="ghost" href="#industrias">{copy.hero.secondary}</Button>
+      </div>
+    </div>
+    <div class="relative min-h-[540px] overflow-hidden rounded-[20px] bg-beige">
+      <img src={images.hero} alt="" fetchpriority="high" class="photo absolute inset-0" />
+      <QuoteForm />
+    </div>
+  </section>
+
+  <section class="wrap pt-10 text-center lg:pt-12">
+    <div class="marquee-box overflow-hidden mask-x-from-85%">
+      <div class="marquee flex w-max">
+        {
+          [false, true].map((copyOfList) => (
+            <ul aria-hidden={copyOfList ? 'true' : undefined} class="flex shrink-0 items-center text-[20px] font-medium tracking-[-.5px] text-faint lg:text-[26px]">
+              {[...industries, ...industries].map(({ short }, i) => (
+                <li aria-hidden={i >= industries.length ? 'true' : undefined} class="flex items-center">
+                  {short}
+                  <span aria-hidden="true" class="mx-7 text-[16px] lg:mx-10">✦</span>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+    <p class="mt-6 text-[15px] lg:mt-9 lg:text-[18px]"><span aria-hidden="true" class="mr-2">●</span>{copy.sectors}</p>
+  </section>
+
+  <section id="nosotros" class:list={['wrap grid gap-6 lg:grid-cols-[1fr_1.45fr] lg:gap-12 xl:grid-cols-[442fr_828fr]', section]}>
+    <img src={images.about} alt="" loading="lazy" decoding="async" class="grow aspect-[4/5] w-full rounded-[20px] object-cover lg:h-[566px]" />
+    <div class="flex flex-col justify-between gap-8">
+      <div class="reveal flex max-w-[720px] flex-col gap-5">
+        <Chip>{copy.about.chip}</Chip>
+        <h2 class="h3 text-balance">{copy.about.title}</h2>
+      </div>
+      <dl class="grid gap-3 md:grid-cols-3 lg:gap-5">
+        {
+          copy.about.facts.map(({ label, value, text }) => (
+            <div class="reveal flex min-h-[180px] flex-col rounded-[20px] bg-beige p-5 lg:min-h-[268px] lg:p-6">
+              <dt class="mb-auto text-[14px] text-muted">{label}</dt>
+              <dd class="mt-8 text-[28px]/[32px] font-medium tracking-[-1px] text-balance xl:text-[34px]/[38px]">{value}</dd>
+              <dd class="mt-3 text-[15px]/[22px] text-muted">{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <div class={section}><IndustryRail /></div>
+
+  <section class:list={['mx-2 rounded-[32px] bg-beige py-12 lg:mx-5 lg:rounded-[40px] lg:py-[120px]', section]}>
+    <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
+      <div class="flex flex-col gap-8 self-start lg:sticky lg:top-[120px] lg:min-h-[440px] lg:justify-between">
+        <SectionHeading chip={copy.how.chip} title={copy.how.title} />
+        <div class="flex flex-col items-start gap-5">
+          <p class="max-w-[400px] text-[16px]/[24px] text-muted">{copy.how.text}</p>
+          <Button href={whatsappUrl()}>{copy.cta}</Button>
+        </div>
+      </div>
+      <ol class="flex flex-col gap-3 lg:gap-6">
+        {
+          copy.how.steps.map(({ title, text }, i) => (
+            <li
+              class:list={['flex min-h-[300px] flex-col justify-between rounded-[20px] p-6 lg:sticky lg:min-h-[440px] lg:p-9', steps[i].style]}
+              style={`top:${120 + i * 24}px`}
+            >
+              <div class="flex justify-between gap-4">
+                <h3 class="h3">{title}</h3>
+                <span aria-hidden="true" class="h3 opacity-60">{`0${i + 1}`}</span>
+              </div>
+              <span class="my-6 flex size-24 items-center justify-center self-center rounded-full bg-white text-navy lg:size-[120px]">
+                <Icon name={steps[i].icon} class="size-10 lg:size-12" />
+              </span>
+              <p class="max-w-[460px] text-[16px]/[24px]">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="productos" class:list={['wrap', section]}>
+    <SectionHeading chip={copy.products.chip} title={copy.products.title} text={copy.products.text} class="mb-6 lg:mb-9" />
+    <ProductFilter />
+  </section>
+
+  <section class:list={['wrap', section]}>
+    <SectionHeading chip={copy.lines.chip} title={copy.lines.title} center class="mb-8 lg:mb-12" />
+    <div class="grid gap-3 md:grid-cols-3 lg:gap-5">
+      {
+        copy.lines.items.map(({ name, text, examples }, i) => (
+          <article class="reveal flex flex-col rounded-[20px] bg-beige p-2.5">
+            <img src={lineImages[i]} alt="" loading="lazy" decoding="async" class="h-[240px] w-full rounded-xl object-cover lg:h-[300px]" />
+            <div class="flex flex-1 flex-col p-3 pt-6 lg:p-5 lg:pt-8">
+              <h3 class="text-[26px]/[30px] font-medium tracking-[-1px] lg:text-[32px]/[36px]">{name}</h3>
+              <p class="mt-3 mb-6 text-[16px]/[24px] text-muted">{text}</p>
+              <ul class="mt-auto flex flex-wrap gap-1.5">
+                {examples.map((example) => <li class="rounded-full bg-cream px-3.5 py-2 text-[14px]">{example}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="preguntas" class:list={['wrap mb-20 grid gap-8 lg:mb-[120px] lg:grid-cols-[1fr_1.32fr] lg:gap-16', section]}>
+    <div class="flex flex-col items-start justify-between gap-8">
+      <SectionHeading chip={copy.faq.chip} title={copy.faq.title} text={copy.faq.text} />
+      <Button variant="soft" href={whatsappUrl()}>{copy.cta}</Button>
+    </div>
+    <div class="flex flex-col gap-2.5">
+      {
+        copy.faq.items.map(({ q, a }, i) => (
+          <details name="faq" open={i === 0} class="group rounded-[20px] bg-beige">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[20px] p-5 text-[17px]/[22px] font-medium tracking-[-.4px] lg:px-6 lg:text-[20px]/[26px] [&::-webkit-details-marker]:hidden">
+              <span>{`0${i + 1}. ${q}`}</span>
+              <span class="flex size-9 shrink-0 items-center justify-center rounded-full border border-line transition-transform group-open:rotate-45">
+                <Icon name="plus" />
+              </span>
+            </summary>
+            <p class="max-w-[600px] px-5 pb-6 text-[16px]/[24px] text-muted lg:px-6">{a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

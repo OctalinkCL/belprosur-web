@@ -1,0 +1,55 @@
+---
+import { copy, industries } from '../data/copy';
+import { catalog, contact } from '../data/site';
+import Icon from './Icon.astro';
+
+const field =
+  'relative flex min-h-[50px] items-center justify-between gap-3 rounded-full bg-white px-5 text-[16px] text-navy focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent';
+const control = 'h-[50px] min-w-0 flex-1 bg-transparent text-right outline-none';
+const select = `${control} cursor-pointer appearance-none truncate pr-7 [text-align-last:right]`;
+const chevron = 'pointer-events-none absolute right-5 size-4';
+const label = 'text-[14px] text-muted';
+---
+
+<form
+  id="cotizar"
+  action={`https://wa.me/${contact.whatsapp}`}
+  target="_blank"
+  data-intro={copy.whatsapp.form}
+  class="absolute inset-x-2.5 bottom-2.5 flex flex-col gap-2.5 rounded-[20px] bg-navy/65 p-3 text-white backdrop-blur-[14px] lg:inset-x-5 lg:bottom-5 lg:max-w-[464px] lg:p-6"
+>
+  <div class="flex items-center justify-between gap-3 px-1 py-2 lg:pb-3">
+    <h2 class="text-[18px] font-medium tracking-[-.5px] lg:text-[20px]">{copy.hero.formTitle}</h2>
+    <span class="eyebrow flex gap-2 text-[12px] max-sm:hidden lg:text-[13px]"><span aria-hidden="true" class="text-accent">✦</span>{copy.hero.formBadge}</span>
+  </div>
+  <label class={field}>
+    <span class={label}>Industria</span>
+    <select name="Industria" class={select}>
+      {industries.map(({ name }) => <option>{name}</option>)}
+    </select>
+    <Icon name="chevron" class={chevron} />
+  </label>
+  <label class={field}>
+    <span class={label}>Producto</span>
+    <select name="Producto" class={select}>
+      <option value="">Por definir</option>
+      {catalog.map(({ name }) => <option>{name}</option>)}
+    </select>
+    <Icon name="chevron" class={chevron} />
+  </label>
+  <label class={field}>
+    <span class={label}>Comuna</span>
+    <input name="Comuna" placeholder="Ej.: Talcahuano" autocomplete="address-level2" class={`${control} placeholder:text-muted`} />
+  </label>
+  <button class="min-h-11 cursor-pointer rounded-full bg-accent text-[16px] font-medium text-navy transition-colors hover:bg-white">{copy.cta}</button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#cotizar');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const lines = [...new FormData(form)].filter(([, value]) => String(value).trim()).map(([name, value]) => `${name}: ${String(value).trim()}`);
+    const text = [form.dataset.intro, ...lines].join('\n');
+    window.open(`${form.action}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+</script>

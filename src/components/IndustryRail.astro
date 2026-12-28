@@ -1,0 +1,84 @@
+---
+import { copy, industries } from '../data/copy';
+import Button from './Button.astro';
+import IndustryCard from './IndustryCard.astro';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<!-- Escritorio: la sección queda fija y las tarjetas avanzan con el scroll.
+     Móvil o movimiento reducido: tarjetas apiladas o carrusel manual. -->
+<section id="industrias" data-rail class="rail overflow-x-clip">
+  <div class="rail-pin">
+    <div class="wrap mb-6 flex flex-wrap items-end justify-between gap-5 lg:mb-10">
+      <SectionHeading chip={copy.industries.chip} title={copy.industries.title} />
+      <Button variant="soft" href="#productos">{copy.industries.cta}</Button>
+    </div>
+    <div class="wrap">
+      <ul class="rail-row no-scrollbar flex gap-3 max-lg:flex-col lg:gap-5" data-row>
+        {
+          industries.map((industry, i) => (
+            <li class="max-lg:sticky lg:shrink-0" style={`top:${16 + i * 10}px`}>
+              <IndustryCard industry={industry} class="h-[380px] lg:h-[min(484px,56vh)] lg:w-[427px]" />
+            </li>
+          ))
+        }
+      </ul>
+      <div aria-hidden="true" class="mt-10 h-0.5 bg-line max-lg:hidden">
+        <div class="h-full origin-left bg-navy/60" data-progress style="transform:scaleX(0)"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 64rem) {
+    .rail-row {
+      overflow-x: auto;
+      margin-right: calc((100vw - 100%) / -2);
+    }
+    .rail.is-pinned .rail-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-rail]');
+  const row = rail?.querySelector<HTMLElement>('[data-row]');
+  const progress = rail?.querySelector<HTMLElement>('[data-progress]');
+
+  if (rail && row && progress) {
+    const media = matchMedia('(min-width: 64rem) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+    const distance = () => row.scrollWidth - row.clientWidth;
+
+    const setup = () => {
+      rail.classList.toggle('is-pinned', media.matches);
+      rail.style.height = media.matches ? `${innerHeight + distance()}px` : '';
+      follow();
+    };
+    // Con la sección fija, el scroll vertical mueve la fila
+    const follow = () => {
+      if (media.matches) row.scrollLeft = Math.max(0, -rail.getBoundingClientRect().top);
+    };
+    row.addEventListener('scroll', () => {
+      progress.style.transform = `scaleX(${distance() > 0 ? row.scrollLeft / distance() : 0})`;
+    }, { passive: true });
+    // Al tabular a una tarjeta el navegador mueve la fila: se acompaña con el scroll de la página
+    row.addEventListener('focusin', ({ target }) => {
+      if (!media.matches || !(target as Element).matches(':focus-visible')) return;
+      const card = (target as Element).closest('li')!;
+      const start = rail.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: start + Math.min(card.offsetLeft - row.offsetLeft, distance()), behavior: 'instant' });
+    });
+
+    addEventListener('scroll', follow, { passive: true });
+    addEventListener('resize', setup);
+    media.addEventListener('change', setup);
+    setup();
+  }
+</script>

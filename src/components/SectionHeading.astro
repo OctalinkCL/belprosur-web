@@ -1,0 +1,18 @@
+---
+import Chip from './Chip.astro';
+
+interface Props {
+  chip: string;
+  title: string;
+  text?: string;
+  center?: boolean;
+  class?: string;
+}
+const { chip, title, text, center = false, class: className } = Astro.props;
+---
+
+<div class:list={['reveal flex max-w-[600px] flex-col gap-4 lg:gap-5', center && 'mx-auto items-center text-center', className]}>
+  <Chip class={center ? 'self-center' : undefined}>{chip}</Chip>
+  <h2 class="h2">{title}</h2>
+  {text && <p class="max-w-[500px] text-[16px]/[24px] text-muted lg:text-[18px]/[27px]">{text}</p>}
+</div>

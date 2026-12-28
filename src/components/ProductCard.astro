@@ -1,0 +1,33 @@
+---
+import { copy, industries, type IndustrySlug } from '../data/copy';
+import { fill, whatsappUrl, type Product } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  product: Product;
+  /** Industria desde la que se muestra; por defecto, la primera del producto */
+  slug?: IndustrySlug;
+}
+const { product, slug = Astro.props.product.slugs[0] } = Astro.props;
+const industry = industries.find((item) => item.slug === slug)!;
+const url = whatsappUrl(fill(copy.whatsapp.product, { producto: product.name, industria: industry.name }));
+---
+
+<article class="flex h-full flex-col rounded-[20px] bg-beige p-3 lg:p-5">
+  <div class="flex items-start justify-between gap-2">
+    <img src={product.image} alt="" loading="lazy" decoding="async" class="aspect-[4/5] w-[46%] rounded-xl object-cover" />
+    <span class="eyebrow rounded-full bg-cream px-2.5 py-1.5 text-[11px] lg:text-[13px]">{copy.products.badge}</span>
+  </div>
+  <p class="eyebrow mt-6 text-[12px] text-muted lg:mt-9">{product.category}</p>
+  <h3 class="mt-2 text-[19px]/[23px] font-medium tracking-[-.5px] lg:text-[26px]/[30px] lg:tracking-[-1px]">{product.name}</h3>
+  <p class="mt-2 mb-4 text-[14px]/[20px] text-muted lg:text-[16px]/[24px]">{product.uses[slug]}</p>
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener"
+    aria-label={`${copy.products.cta} ${product.name} por WhatsApp`}
+    class="mt-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-[15px] font-medium transition-colors hover:bg-accent lg:self-start"
+  >
+    {copy.products.cta}<Icon name="arrow" />
+  </a>
+</article>

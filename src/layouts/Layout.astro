@@ -1,0 +1,35 @@
+---
+import { Font } from 'astro:assets';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Cierre de la página, unido al pie */
+  final: { title: string; text: string; href: string };
+}
+const { title, description, final } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-geist-mono" />
+  </head>
+  <body class="bg-cream font-sans text-navy antialiased">
+    <Header />
+    <main>
+      <slot />
+      <FinalCta {...final} />
+    </main>
+    <Footer />
+  </body>
+</html>

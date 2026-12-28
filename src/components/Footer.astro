@@ -1,0 +1,54 @@
+---
+import logo from '../assets/logo.svg';
+import { copy } from '../data/copy';
+import { contact, nav } from '../data/site';
+
+const columns = [
+  { title: 'Sitio', links: nav.map(({ label, href }) => ({ label, href })) },
+  { title: 'Industrias', links: nav.flatMap(({ children }) => children ?? []) },
+];
+const title = 'eyebrow text-[13px] text-white/65';
+const link = 'hover:text-accent';
+// Burbujas decorativas: [tamaño, izquierda %, abajo]
+const bubbles = [[190, -3, -20], [150, 9, -70], [90, 20, -40], [70, 29, -36], [130, 41, -80], [60, 50, -30], [120, 84, -60], [80, 92, 30], [54, 96, 110], [150, 95, -70]];
+---
+
+<footer id="contacto" class="relative mx-2 mb-2 overflow-hidden rounded-b-[32px] bg-navy text-white lg:mx-5 lg:mb-5 lg:rounded-b-[40px]">
+  <div aria-hidden="true">
+    {bubbles.map(([size, left, bottom]) => (
+      <span
+        class="absolute rounded-full bg-radial-[at_35%_30%] from-white/12 to-white/4"
+        style={`width:${size}px;height:${size}px;left:${left}%;bottom:${bottom}px`}
+      />
+    ))}
+  </div>
+  <div class="relative mx-auto w-full max-w-[1368px] px-4 pt-14 pb-10 lg:px-6 lg:pt-20 lg:pb-24">
+    <div class="grid grid-cols-2 gap-10 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]">
+      <p class="max-w-[320px] text-[20px]/[27px] font-medium tracking-[-.5px] max-lg:col-span-2">{copy.footer.text}</p>
+      {
+        columns.map(({ title: heading, links }) => (
+          <div class="flex flex-col gap-4 text-[16px]">
+            <h2 class={title}>{heading}</h2>
+            {links.map(({ label, href }) => (
+              <a href={href} class={link}>
+                {label}
+              </a>
+            ))}
+          </div>
+        ))
+      }
+      <address class="flex flex-col gap-4 text-[16px] not-italic max-lg:col-span-2">
+        <h2 class={title}>Contacto</h2>
+        <a href={`tel:${contact.phone.replaceAll(' ', '')}`} class={link}>{contact.phone}</a>
+        <a href={`mailto:${contact.email}`} class={link}>{contact.email}</a>
+        <span>{contact.address}</span>
+      </address>
+    </div>
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-6 border-t border-white/12 pt-8 lg:pt-10">
+      <span class="rounded-2xl bg-cream px-5 py-4">
+        <img src={logo.src} width={logo.width} height={logo.height} alt="BelproSur" loading="lazy" class="h-8 w-auto lg:h-10" />
+      </span>
+      <p class="eyebrow text-[13px] text-white/65">© {new Date().getFullYear()} BelproSur</p>
+    </div>
+  </div>
+</footer>

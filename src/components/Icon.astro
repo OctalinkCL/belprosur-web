@@ -1,0 +1,28 @@
+---
+interface Props {
+  name: keyof typeof paths;
+  class?: string;
+}
+const paths = {
+  arrow: 'M7 17 17 7M8 7h9v9',
+  chevron: 'm6 9 6 6 6-6',
+  left: 'M19 12H5m6-6-6 6 6 6',
+  right: 'M5 12h14m-6-6 6 6-6 6',
+  plus: 'M12 5v14M5 12h14',
+  down: 'M12 5v14m-6-6 6 6 6-6',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm5-2 4 4',
+  chat: 'M20 11.5a8 8 0 0 1-11.7 7L4 20l1.5-4.3A8 8 0 1 1 20 11.5Z',
+  truck: 'M3 6h11v10H3zM14 9h4l3 3v4h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z',
+};
+const { name, class: className = 'size-4' } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['shrink-0', className]}><path d={paths[name]}></path></svg>

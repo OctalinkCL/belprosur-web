@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'self-start' } = Astro.props;
+---
+
+<span class:list={['eyebrow inline-flex items-center gap-2 rounded-full bg-accent px-3 py-2 text-[12px] font-medium text-navy lg:text-[14px]', className]}>
+  <span aria-hidden="true">✦</span><slot />
+</span>

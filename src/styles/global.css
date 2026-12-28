@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  --color-accent: #00a4ff;
+  --color-sky: #c9e8ff;
+  --color-navy: #0d1526;
+  --color-cream: #fdf8f1;
+  --color-beige: #f2ece5;
+  --color-line: #e3ddd5;
+  --color-muted: #66625c;
+  --color-faint: #8b877f;
+}
+
+@layer base {
+  html {
+    line-height: normal;
+    scroll-padding-top: 24px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Contenedor horizontal común: 1320 px de contenido, como la referencia */
+@utility wrap {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1368px;
+  padding-inline: 16px;
+  @variant lg {
+    padding-inline: 24px;
+  }
+}
+
+/* Etiquetas pequeñas en mayúsculas */
+@utility eyebrow {
+  font-family: var(--font-geist-mono);
+  text-transform: uppercase;
+}
+
+@utility h2 {
+  font-size: 32px;
+  line-height: 34px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  text-wrap: balance;
+  @variant lg {
+    font-size: 48px;
+    line-height: 48px;
+  }
+}
+
+@utility h3 {
+  font-size: 26px;
+  line-height: 30px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  @variant lg {
+    font-size: 40px;
+    line-height: 44px;
+  }
+}
+
+@utility photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Movimiento: solo si la persona no pidió reducirlo */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .marquee {
+    animation: marquee 32s linear infinite;
+  }
+  .marquee-box:hover .marquee {
+    animation-play-state: paused;
+  }
+
+  /* Aparición al entrar en pantalla y foto que crece con el scroll */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .grow {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scale(0.6) rotate(-4deg);
+  }
+}

@@ -1,0 +1,29 @@
+---
+import type { industries } from '../data/copy';
+import { industryImages } from '../data/images';
+import { industryUrl } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  industry: (typeof industries)[number];
+  class?: string;
+}
+const { industry, class: className } = Astro.props;
+---
+
+<a href={industryUrl(industry.slug)} class:list={['group relative block overflow-hidden rounded-[20px] bg-navy text-white', className]}>
+  <img
+    src={industryImages[industry.slug]}
+    alt={industry.alt}
+    loading="lazy"
+    decoding="async"
+    class="photo absolute inset-0 transition-transform duration-500 group-hover:scale-105"
+  />
+  <span class="absolute top-6 right-6 z-10 flex size-12 items-center justify-center rounded-full bg-navy/45 transition-colors group-hover:bg-accent group-hover:text-navy lg:top-9 lg:right-9">
+    <Icon name="arrow" class="size-5" />
+  </span>
+  <div class="absolute inset-x-0 bottom-0 bg-linear-to-b from-navy/0 via-navy/70 to-navy p-6 pt-28 lg:p-9 lg:pt-32">
+    <h3 class="h3">{industry.name}</h3>
+    <p class="mt-2 text-[15px]/[22px] text-white/85 lg:text-[16px]/[24px]">{industry.card}</p>
+  </div>
+</a>

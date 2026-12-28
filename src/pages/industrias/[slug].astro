@@ -1,0 +1,60 @@
+---
+import Button from '../../components/Button.astro';
+import Chip from '../../components/Chip.astro';
+import IndustryCard from '../../components/IndustryCard.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { copy, industries } from '../../data/copy';
+import { industryImages } from '../../data/images';
+import { catalog, fill, whatsappUrl } from '../../data/site';
+import Layout from '../../layouts/Layout.astro';
+
+export const getStaticPaths = () => industries.map((industry) => ({ params: { slug: industry.slug }, props: { industry } }));
+
+const { industry } = Astro.props;
+const text = (value: string) => fill(value, { industria: industry.name });
+const page = copy.industryPage;
+const quoteUrl = whatsappUrl(text(copy.whatsapp.industry));
+const items = catalog.filter(({ slugs }) => slugs.includes(industry.slug));
+// Las tres siguientes, dando la vuelta a la lista
+const index = industries.indexOf(industry);
+const others = [1, 2, 3].map((step) => industries[(index + step) % industries.length]);
+---
+
+<Layout
+  title={industry.seoTitle}
+  description={industry.seoDescription}
+  final={{ title: text(page.finalTitle), text: text(page.finalText), href: quoteUrl }}
+>
+  <section class="wrap">
+    <nav aria-label="Ruta de navegación" class="eyebrow pb-4 text-[12px] text-muted lg:text-[13px]">
+      <a href="/" class="text-navy underline">Inicio</a> / <a href="/#industrias" class="text-navy underline">Industrias</a> /{' '}
+      <span aria-current="page">{industry.short}</span>
+    </nav>
+    <div class="grid gap-3 lg:grid-cols-[729fr_571fr] lg:gap-5">
+      <div class="flex flex-col justify-between gap-8 rounded-[20px] bg-navy p-5 text-white lg:min-h-[500px] lg:p-[30px]">
+        <div class="flex flex-col gap-4 lg:gap-6">
+          <Chip>{text(page.chip)}</Chip>
+          <h1 class="text-[38px]/[40px] font-medium tracking-[-1px] text-balance lg:text-[48px]/[50px] xl:text-[64px]/[64px]">{industry.title}</h1>
+          <p class="max-w-[480px] text-[16px]/[24px] text-white/85 lg:text-[18px]/[27px]">{industry.text}</p>
+        </div>
+        <Button href={quoteUrl} class="self-start">{copy.cta}</Button>
+      </div>
+      <img src={industryImages[industry.slug]} alt={industry.alt} fetchpriority="high" class="h-[300px] w-full rounded-[20px] object-cover lg:h-full lg:max-h-[600px]" />
+    </div>
+  </section>
+
+  <section class="wrap mt-20 lg:mt-[120px]">
+    <SectionHeading chip={text(page.productsChip)} title={text(page.productsTitle)} class="mb-6 lg:mb-10" />
+    <ul class="grid grid-cols-2 gap-2.5 lg:gap-5 xl:grid-cols-4">
+      {items.map((product) => <li><ProductCard product={product} slug={industry.slug} /></li>)}
+    </ul>
+  </section>
+
+  <section class="wrap my-20 lg:my-[120px]">
+    <h2 class="h2 mb-6 lg:mb-10">{text(page.othersTitle)}</h2>
+    <div class="grid gap-3 md:grid-cols-3 lg:gap-5">
+      {others.map((other) => <IndustryCard industry={other} class="h-[320px] lg:h-[440px]" />)}
+    </div>
+  </section>
+</Layout>

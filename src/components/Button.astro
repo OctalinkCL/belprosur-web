@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'light' | 'soft' | 'dark' | 'ghost' | 'accent';
+}
+const { href, variant = 'light', class: className, ...rest } = Astro.props;
+
+const variants = {
+  light: 'justify-between gap-7 bg-white p-[5px] pr-5 text-navy',
+  soft: 'justify-between gap-7 bg-beige p-[5px] pr-5 text-navy',
+  dark: 'justify-center bg-navy px-5 py-3 text-white hover:bg-navy/85',
+  ghost: 'justify-center bg-white/10 px-5 py-3 text-white hover:bg-white/20',
+  accent: 'justify-center bg-accent px-5 py-3 text-navy hover:bg-white',
+};
+const dots: Partial<Record<typeof variant, string>> = {
+  light: 'bg-accent text-navy',
+  soft: 'bg-navy text-white',
+};
+const external = href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+---
+
+<a
+  href={href}
+  class:list={['group inline-flex min-h-11 items-center rounded-full text-[16px] font-medium transition-colors', variants[variant], className]}
+  {...external}
+  {...rest}
+>
+  {
+    dots[variant] && (
+      <span class:list={['flex size-[34px] items-center justify-center rounded-full transition-transform group-hover:rotate-45', dots[variant]]}>
+        <Icon name="arrow" />
+      </span>
+    )
+  }
+  <slot />
+</a>

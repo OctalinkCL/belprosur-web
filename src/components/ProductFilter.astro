@@ -1,0 +1,52 @@
+---
+import { copy, industries } from '../data/copy';
+import { catalog } from '../data/site';
+import ProductCard from './ProductCard.astro';
+
+// El catálogo parte filtrado por la primera industria
+const initial = industries[0].slug;
+const filters = [...industries, { slug: '', short: copy.products.all }];
+// Una tarjeta por industria y producto: así el uso y el mensaje siempre corresponden al filtro.
+// En «Todas» se muestra solo la primera de cada producto.
+const cards = catalog.flatMap((product) => product.slugs.map((slug, i) => ({ product, slug, main: i === 0 })));
+---
+
+<div data-products>
+  <div role="group" aria-label="Filtrar productos por industria" class="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 py-1 lg:mx-0 lg:mb-10 lg:flex-wrap lg:px-0">
+    {
+      filters.map(({ slug, short }) => (
+        <button
+          type="button"
+          data-filter={slug}
+          aria-pressed={String(slug === initial)}
+          class="min-h-11 shrink-0 cursor-pointer rounded-full bg-beige px-5 text-[15px] font-medium transition-colors hover:bg-line aria-pressed:bg-navy aria-pressed:text-white"
+        >
+          {short}
+        </button>
+      ))
+    }
+  </div>
+  <ul class="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:gap-5 xl:grid-cols-4">
+    {
+      cards.map(({ product, slug, main }) => (
+        <li data-industry={slug} data-main={main ? '' : undefined} hidden={slug !== initial}>
+          <ProductCard product={product} slug={slug} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-products]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = root.querySelectorAll<HTMLElement>('[data-industry]');
+    buttons.forEach((button) =>
+      button.addEventListener('click', () => {
+        const slug = button.dataset.filter;
+        buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+        items.forEach((item) => (item.hidden = slug ? item.dataset.industry !== slug : item.dataset.main === undefined));
+      }),
+    );
+  });
+</script>

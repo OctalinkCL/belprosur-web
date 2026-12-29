@@ -96,10 +96,6 @@ export const copy = {
         q: '¿Qué relación tienen con Belpro?',
         a: 'BelproSur es la operación regional de Belpro. Desde 2015 entregamos soluciones químicas a nuestros clientes, de Santiago a Punta Arenas.',
       },
-      {
-        q: '¿Y si no encuentro el producto que busco?',
-        a: 'Lo que ves en el sitio son ejemplos. Cuéntanos por WhatsApp qué necesitas limpiar o qué producto usas hoy, y revisamos si tenemos una alternativa.',
-      },
     ],
   },
   final: {

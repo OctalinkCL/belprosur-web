@@ -20,6 +20,8 @@ const steps = [
   { icon: 'chat', style: 'bg-accent lg:-rotate-[.6deg]' },
   { icon: 'truck', style: 'bg-navy text-white lg:rotate-[.6deg]' },
 ] as const;
+// Sección «Cómo comprar» oculta: cambiar a true para mostrarla
+const showHow: boolean = false;
 const section = 'mt-20 lg:mt-[120px]';
 ---
 
@@ -85,36 +87,38 @@ const section = 'mt-20 lg:mt-[120px]';
 
   <div class={section}><IndustryRail /></div>
 
-  <section class:list={['mx-2 rounded-[32px] bg-beige py-12 lg:mx-5 lg:rounded-[40px] lg:py-[120px]', section]}>
-    <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
-      <div class="flex flex-col gap-8 self-start lg:sticky lg:top-[120px] lg:min-h-[440px] lg:justify-between">
-        <SectionHeading chip={copy.how.chip} title={copy.how.title} />
-        <div class="flex flex-col items-start gap-5">
-          <p class="max-w-[400px] text-[16px]/[24px] text-muted">{copy.how.text}</p>
-          <Button href={whatsappUrl()}>{copy.cta}</Button>
+  {showHow && (
+    <section class:list={['mx-2 rounded-[32px] bg-beige py-12 lg:mx-5 lg:rounded-[40px] lg:py-[120px]', section]}>
+      <div class="wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
+        <div class="flex flex-col gap-8 self-start lg:sticky lg:top-[120px] lg:min-h-[440px] lg:justify-between">
+          <SectionHeading chip={copy.how.chip} title={copy.how.title} />
+          <div class="flex flex-col items-start gap-5">
+            <p class="max-w-[400px] text-[16px]/[24px] text-muted">{copy.how.text}</p>
+            <Button href={whatsappUrl()}>{copy.cta}</Button>
+          </div>
         </div>
+        <ol class="flex flex-col gap-3 lg:gap-6">
+          {
+            copy.how.steps.map(({ title, text }, i) => (
+              <li
+                class:list={['flex min-h-[300px] flex-col justify-between rounded-[20px] p-6 lg:sticky lg:min-h-[440px] lg:p-9', steps[i].style]}
+                style={`top:${120 + i * 24}px`}
+              >
+                <div class="flex justify-between gap-4">
+                  <h3 class="h3">{title}</h3>
+                  <span aria-hidden="true" class="h3 opacity-60">{`0${i + 1}`}</span>
+                </div>
+                <span class="my-6 flex size-24 items-center justify-center self-center rounded-full bg-white text-navy lg:size-[120px]">
+                  <Icon name={steps[i].icon} class="size-10 lg:size-12" />
+                </span>
+                <p class="max-w-[460px] text-[16px]/[24px]">{text}</p>
+              </li>
+            ))
+          }
+        </ol>
       </div>
-      <ol class="flex flex-col gap-3 lg:gap-6">
-        {
-          copy.how.steps.map(({ title, text }, i) => (
-            <li
-              class:list={['flex min-h-[300px] flex-col justify-between rounded-[20px] p-6 lg:sticky lg:min-h-[440px] lg:p-9', steps[i].style]}
-              style={`top:${120 + i * 24}px`}
-            >
-              <div class="flex justify-between gap-4">
-                <h3 class="h3">{title}</h3>
-                <span aria-hidden="true" class="h3 opacity-60">{`0${i + 1}`}</span>
-              </div>
-              <span class="my-6 flex size-24 items-center justify-center self-center rounded-full bg-white text-navy lg:size-[120px]">
-                <Icon name={steps[i].icon} class="size-10 lg:size-12" />
-              </span>
-              <p class="max-w-[460px] text-[16px]/[24px]">{text}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
+    </section>
+  )}
 
   <section id="productos" class:list={['wrap', section]}>
     <SectionHeading chip={copy.products.chip} title={copy.products.title} text={copy.products.text} class="mb-6 lg:mb-9" />

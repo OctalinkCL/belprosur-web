@@ -5,12 +5,12 @@ const src = (file: string) => `${imageOrigin}/images/${file}`;
 
 export const images = {
   hero: src('w8FpdEppJaSNAK7LtE066X9mM.png'),
-  about: src('4Y1bHRiYwiN8Jf0adlK5Md3ZbGE.webp'),
   final: src('ZrfXOn6lALWl1xEvnIvOEHMnWQI.png'),
 };
 
 export const industryImages = {
   pesquera: src('7y4jeQrmCurGKzh6T0ijsaCyTOc.png'),
+  forestal: src('4Y1bHRiYwiN8Jf0adlK5Md3ZbGE.webp'),
   alimentaria: src('YcFI8BoywX6UKW6CPnVABFOXcM.png'),
   transporte: src('xZeAnSjP361V0qZGzwYq28BbY.png'),
   educacion: src('An2mXaWMxCYhLovFyEKzroO9c.png'),

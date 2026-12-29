@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+// PROVISORIO: recorte de la captura que envió el PO. Reemplazar por el archivo original con licencia.
+import team from '../assets/equipo-provisorio.png';
 import Button from '../components/Button.astro';
 import Chip from '../components/Chip.astro';
 import Icon from '../components/Icon.astro';
@@ -60,7 +63,7 @@ const section = 'mt-20 lg:mt-[120px]';
   </section>
 
   <section id="nosotros" class:list={['wrap grid gap-6 lg:grid-cols-[1fr_1.45fr] lg:gap-12 xl:grid-cols-[442fr_828fr]', section]}>
-    <Photo src={images.about} alt="" class="grow aspect-[4/5] w-full rounded-[20px] object-cover lg:h-[566px]" />
+    <Image src={team} alt="Una mujer y un hombre con casco y ropa de seguridad en una planta industrial" quality="high" class="grow aspect-[4/5] w-full rounded-[20px] object-cover lg:h-[566px]" />
     <div class="flex flex-col justify-between gap-8">
       <div class="reveal flex max-w-[720px] flex-col gap-5">
         <Chip>{copy.about.chip}</Chip>

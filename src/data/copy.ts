@@ -2,29 +2,29 @@
 export const copy = {
   seo: {
     title: 'BelproSur | Productos de limpieza por industria',
-    description: 'Productos de limpieza y químicos industriales para tu rubro, desde la 7ª región hasta Puerto Montt. Elige tu industria y cotiza por WhatsApp.',
+    description: 'Productos de limpieza y químicos industriales para tu rubro, desde Santiago hasta Punta Arenas. Elige tu industria y cotiza por WhatsApp.',
   },
   topbar: {
-    text: 'Atendemos desde la 7ª región hasta Puerto Montt',
+    text: 'Atendemos desde Santiago hasta Punta Arenas',
     link: 'Escríbenos',
   },
   cta: 'Cotizar por WhatsApp',
   hero: {
-    chip: 'Limpieza industrial en el sur',
+    chip: 'Limpieza industrial',
     title: 'Productos de limpieza para tu industria',
-    text: 'Químicos, papeles y accesorios para empresas e instituciones, desde la 7ª región hasta Puerto Montt. Cuéntanos qué necesitas y cotiza por WhatsApp.',
+    text: 'Químicos, papeles y accesorios para empresas e instituciones, desde Santiago hasta Punta Arenas. Cuéntanos qué necesitas y cotiza por WhatsApp.',
     secondary: 'Ver industrias',
     formTitle: 'Cuéntanos qué necesitas',
     formBadge: 'Por WhatsApp',
   },
-  sectors: 'Productos para distintos rubros del sur de Chile',
+  sectors: 'Productos para distintos rubros del centro y sur de Chile',
   about: {
     chip: 'Quiénes somos',
-    title: 'Llevamos los productos de limpieza Belpro a empresas e instituciones del sur de Chile',
+    title: 'Llevamos los productos de limpieza Belpro a empresas e instituciones del centro y sur de Chile',
     facts: [
-      { label: 'Trayectoria', value: '2011', text: 'Desde ese año, Belpro desarrolla productos de limpieza.' },
-      { label: 'Industrias', value: '6', text: 'Organizamos los productos por rubro para que encuentres lo que buscas.' },
-      { label: 'Cobertura', value: 'Maule a Puerto Montt', text: 'Atendemos desde la 7ª región hasta Puerto Montt.' },
+      { label: 'Trayectoria', value: '2015', text: 'Desde ese año entregamos soluciones químicas a nuestros clientes.' },
+      { label: 'Industrias', value: '7', text: 'Organizamos los productos por rubro para que encuentres lo que buscas.' },
+      { label: 'Cobertura', value: 'Santiago a Punta Arenas', text: 'Atendemos desde Santiago hasta Punta Arenas.' },
     ],
   },
   industries: {
@@ -82,11 +82,11 @@ export const copy = {
       },
       {
         q: '¿Qué zonas atienden?',
-        a: 'Atendemos desde la 7ª región hasta Puerto Montt. Dinos en qué ciudad o comuna estás y confirmamos contigo la entrega.',
+        a: 'Atendemos desde Santiago hasta Punta Arenas. Dinos en qué ciudad o comuna estás y confirmamos contigo la entrega.',
       },
       {
         q: '¿Con qué industrias trabajan?',
-        a: 'Organizamos los productos para pesca, alimentos, transporte, educación, hotelería y gastronomía, y talleres y metalmecánica. Si tu rubro es otro, escríbenos igual y vemos qué productos te pueden servir.',
+        a: 'Organizamos los productos para pesca, forestal, alimentos, transporte, educación, hotelería y gastronomía, y talleres y metalmecánica. Si tu rubro es otro, escríbenos igual y vemos qué productos te pueden servir.',
       },
       {
         q: '¿En qué formatos vienen los productos?',
@@ -94,7 +94,7 @@ export const copy = {
       },
       {
         q: '¿Qué relación tienen con Belpro?',
-        a: 'BelproSur es la operación regional de Belpro, que desarrolla productos de limpieza desde 2011. Nosotros atendemos desde la 7ª región hasta Puerto Montt.',
+        a: 'BelproSur es la operación regional de Belpro. Desde 2015 entregamos soluciones químicas a nuestros clientes, de Santiago a Punta Arenas.',
       },
       {
         q: '¿Y si no encuentro el producto que busco?',
@@ -107,7 +107,7 @@ export const copy = {
     text: 'Escríbenos con tu industria, los productos que buscas y tu ciudad. Seguimos la cotización por WhatsApp.',
   },
   footer: {
-    text: 'Productos de limpieza y químicos industriales, desde la 7ª región hasta Puerto Montt.',
+    text: 'Productos de limpieza y químicos industriales, desde Santiago hasta Punta Arenas.',
   },
   industryPage: {
     chip: 'Industria: {industria}',
@@ -125,7 +125,7 @@ export const copy = {
   },
 };
 
-export type IndustrySlug = 'pesquera' | 'alimentaria' | 'transporte' | 'educacion' | 'hoteleria' | 'talleres';
+export type IndustrySlug = 'pesquera' | 'forestal' | 'alimentaria' | 'transporte' | 'educacion' | 'hoteleria' | 'talleres';
 
 export const industries: {
   slug: IndustrySlug;
@@ -146,8 +146,19 @@ export const industries: {
     title: 'Productos de limpieza para la industria pesquera',
     text: 'Grasa en los pisos, olores y residuos orgánicos son parte del trabajo diario. Cotiza productos para el aseo de tu planta.',
     seoTitle: 'Limpieza para la industria pesquera | BelproSur',
-    seoDescription: 'Desengrasantes, bacterias y enzimas, desodorantes y guantes para plantas pesqueras, de la 7ª región a Puerto Montt. Cotiza por WhatsApp.',
+    seoDescription: 'Desengrasantes, bacterias y enzimas, desodorantes y guantes para plantas pesqueras, de Santiago a Punta Arenas. Cotiza por WhatsApp.',
     alt: 'Persona limpiando un piso con implementos de aseo',
+  },
+  {
+    slug: 'forestal',
+    name: 'Forestal',
+    short: 'Forestal',
+    card: 'Para grasa en maquinaria, talleres e instalaciones de faena.',
+    title: 'Productos de limpieza para la industria forestal',
+    text: 'La grasa y la suciedad de la faena llegan a equipos, talleres y oficinas. Cotiza productos para el aseo y la mantención de tu operación.',
+    seoTitle: 'Limpieza para la industria forestal | BelproSur',
+    seoDescription: 'Desengrasantes, limpiadores, guantes y bobinas para la industria forestal, de Santiago a Punta Arenas. Cotiza por WhatsApp.',
+    alt: 'Persona con guantes y productos de aseo',
   },
   {
     slug: 'alimentaria',
@@ -157,7 +168,7 @@ export const industries: {
     title: 'Productos de limpieza para la industria alimentaria',
     text: 'El aseo acompaña cada turno de producción. Cotiza limpiadores, jabón de manos y papeles para tu planta y tu equipo.',
     seoTitle: 'Limpieza para la industria alimentaria | BelproSur',
-    seoDescription: 'Limpiadores, jabón de manos, toallas de papel y bobinas para plantas de alimentos, de la 7ª región a Puerto Montt. Cotiza por WhatsApp.',
+    seoDescription: 'Limpiadores, jabón de manos, toallas de papel y bobinas para plantas de alimentos, de Santiago a Punta Arenas. Cotiza por WhatsApp.',
     alt: 'Persona limpiando una superficie con un paño',
   },
   {
@@ -168,7 +179,7 @@ export const industries: {
     title: 'Productos de limpieza para transporte',
     text: 'Entre un viaje y otro, tus vehículos necesitan aseo por dentro y por fuera. Cotiza productos para carrocerías, cabinas, tapices y terminales.',
     seoTitle: 'Limpieza para transporte y flotas | BelproSur',
-    seoDescription: 'Productos para lavar vehículos y limpiar cabinas, tapices y terminales, de la 7ª región a Puerto Montt. Cotiza por WhatsApp.',
+    seoDescription: 'Productos para lavar vehículos y limpiar cabinas, tapices y terminales, de Santiago a Punta Arenas. Cotiza por WhatsApp.',
     alt: 'Persona limpiando con guantes y un paño',
   },
   {
@@ -179,7 +190,7 @@ export const industries: {
     title: 'Productos de limpieza para establecimientos educacionales',
     text: 'Salas, pasillos y baños se usan todo el día. Cotiza en un solo mensaje los químicos, jabones y papeles de tu establecimiento.',
     seoTitle: 'Limpieza para colegios y educación | BelproSur',
-    seoDescription: 'Limpiadores, desinfectantes para baño, jabón y papel higiénico para establecimientos educacionales del sur. Cotiza por WhatsApp.',
+    seoDescription: 'Limpiadores, desinfectantes para baño, jabón y papel higiénico para establecimientos educacionales, de Santiago a Punta Arenas. Cotiza por WhatsApp.',
     alt: 'Persona limpiando un espacio interior',
   },
   {
@@ -201,7 +212,7 @@ export const industries: {
     title: 'Productos para talleres y metalmecánica',
     text: 'Grasa, metal y piezas exigen productos distintos a los del aseo común. Cotiza fluidos de corte, desengrasantes y bobinas para tu taller.',
     seoTitle: 'Productos para talleres y metalmecánica | BelproSur',
-    seoDescription: 'Fluido de corte, ácido para metales, desengrasantes y bobinas para talleres, de la 7ª región a Puerto Montt. Cotiza por WhatsApp.',
+    seoDescription: 'Fluido de corte, ácido para metales, desengrasantes y bobinas para talleres, de Santiago a Punta Arenas. Cotiza por WhatsApp.',
     alt: 'Persona limpiando con productos de aseo',
   },
 ];
@@ -216,7 +227,7 @@ export const products: {
     id: 'desengrasante-industrial',
     name: 'Desengrasante industrial',
     category: 'Químicos',
-    uses: { pesquera: 'Para la grasa en pisos y equipos', talleres: 'Para la grasa en piezas y pisos' },
+    uses: { pesquera: 'Para la grasa en pisos y equipos', talleres: 'Para la grasa en piezas y pisos', forestal: 'Para la grasa en maquinaria y pisos' },
   },
   {
     id: 'bacterias-y-enzimas',
@@ -234,7 +245,7 @@ export const products: {
     id: 'guantes-de-trabajo',
     name: 'Guantes de trabajo',
     category: 'Accesorios',
-    uses: { pesquera: 'Protección en tareas de aseo' },
+    uses: { pesquera: 'Protección en tareas de aseo', forestal: 'Protección en aseo y mantención' },
   },
   {
     id: 'limpiador-industria-alimenticia',
@@ -258,7 +269,7 @@ export const products: {
     id: 'bobina-industrial',
     name: 'Bobina industrial',
     category: 'Papeles',
-    uses: { alimentaria: 'Para la limpieza de derrames', talleres: 'Para limpiar manos y piezas' },
+    uses: { alimentaria: 'Para la limpieza de derrames', talleres: 'Para limpiar manos y piezas', forestal: 'Para limpiar manos y herramientas' },
   },
   {
     id: 'limpiador-para-transporte',
@@ -270,7 +281,7 @@ export const products: {
     id: 'limpiador-general',
     name: 'Limpiador general',
     category: 'Químicos',
-    uses: { transporte: 'Para cabinas y terminales', educacion: 'Para salas y pasillos' },
+    uses: { transporte: 'Para cabinas y terminales', educacion: 'Para salas y pasillos', forestal: 'Para oficinas y áreas comunes' },
   },
   {
     id: 'limpiador-de-alfombras',

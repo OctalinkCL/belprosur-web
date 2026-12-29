@@ -1,0 +1,20 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'img'> {
+  src: string;
+  alt: string;
+  /** Lado mayor en px para móvil. Sin él se usa el original: usarlo solo si pesa menos (Framer cambia AVIF por WebP al reducir) */
+  mobile?: 256 | 512 | 1024;
+  /** Para la foto visible al abrir la página: se carga de inmediato */
+  priority?: boolean;
+}
+const { src, alt, mobile, priority = false, ...rest } = Astro.props;
+const loading = priority ? ({ fetchpriority: 'high' } as const) : ({ loading: 'lazy', decoding: 'async' } as const);
+---
+
+{/* PROVISORIO: «scale-down-to» es del servidor de Framer. Con fotos locales, usar <Picture> de astro:assets */}
+<picture class="contents [&>source]:hidden">
+  {mobile && <source media="(width < 64rem)" srcset={`${src}?scale-down-to=${mobile}`} />}
+  <img {...loading} src={src} alt={alt} {...rest} />
+</picture>

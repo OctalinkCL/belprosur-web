@@ -2,10 +2,11 @@
 import Button from '../../components/Button.astro';
 import Chip from '../../components/Chip.astro';
 import IndustryCard from '../../components/IndustryCard.astro';
+import Photo from '../../components/Photo.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { copy, industries } from '../../data/copy';
-import { industryImages } from '../../data/images';
+import { industryImages, industryMobile } from '../../data/images';
 import { catalog, fill, whatsappUrl } from '../../data/site';
 import Layout from '../../layouts/Layout.astro';
 
@@ -40,7 +41,7 @@ const others = [1, 2, 3].map((step) => industries[(index + step) % industries.le
         </div>
         <Button href={quoteUrl} class="self-start">{copy.cta}</Button>
       </div>
-      <img src={industryImages[industry.slug]} alt={industry.alt} fetchpriority="high" class="h-[300px] w-full rounded-[20px] object-cover lg:h-full lg:max-h-[600px]" />
+      <Photo src={industryImages[industry.slug]} alt={industry.alt} mobile={industryMobile[industry.slug]} priority class="h-[300px] w-full rounded-[20px] object-cover lg:h-full lg:max-h-[600px]" />
     </div>
   </section>
 

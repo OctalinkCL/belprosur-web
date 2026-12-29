@@ -1,6 +1,7 @@
 // PROVISORIO: fotos de la plantilla de referencia (maidly.framer.website).
 // Reemplazar por fotos propias o con licencia antes de publicar.
-const src = (file: string) => `https://framerusercontent.com/images/${file}`;
+export const imageOrigin = 'https://framerusercontent.com';
+const src = (file: string) => `${imageOrigin}/images/${file}`;
 
 export const images = {
   hero: src('w8FpdEppJaSNAK7LtE066X9mM.png'),
@@ -16,6 +17,9 @@ export const industryImages = {
   hoteleria: src('5Y0P523iSMjbqInUTRrYcPI.png'),
   talleres: src('meT5cAuS653Np2jwXFoY8r58KA.png'),
 };
+
+// Solo estas dos pesan menos en su versión reducida
+export const industryMobile: Partial<Record<keyof typeof industryImages, 512>> = { pesquera: 512, hoteleria: 512 };
 
 // Las fotos de producto rotan entre estas hasta tener las reales
 export const productImages = [

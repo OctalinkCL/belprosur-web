@@ -2,6 +2,8 @@ import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // El CSS completo pesa ~7 KB comprimido: va en el HTML y evita una petición bloqueante
+  build: { inlineStylesheets: 'always' },
   fonts: [
     {
       provider: fontProviders.google(),

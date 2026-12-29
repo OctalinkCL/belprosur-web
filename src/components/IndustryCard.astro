@@ -1,8 +1,9 @@
 ---
 import type { industries } from '../data/copy';
-import { industryImages } from '../data/images';
+import { industryImages, industryMobile } from '../data/images';
 import { industryUrl } from '../data/site';
 import Icon from './Icon.astro';
+import Photo from './Photo.astro';
 
 interface Props {
   industry: (typeof industries)[number];
@@ -12,11 +13,10 @@ const { industry, class: className } = Astro.props;
 ---
 
 <a href={industryUrl(industry.slug)} class:list={['group relative block overflow-hidden rounded-[20px] bg-navy text-white', className]}>
-  <img
+  <Photo
     src={industryImages[industry.slug]}
     alt={industry.alt}
-    loading="lazy"
-    decoding="async"
+    mobile={industryMobile[industry.slug]}
     class="photo absolute inset-0 transition-transform duration-500 group-hover:scale-105"
   />
   <span class="absolute top-6 right-6 z-10 flex size-12 items-center justify-center rounded-full bg-navy/45 transition-colors group-hover:bg-accent group-hover:text-navy lg:top-9 lg:right-9">

@@ -2,6 +2,7 @@
 import { copy } from '../data/copy';
 import { images } from '../data/images';
 import Button from './Button.astro';
+import Photo from './Photo.astro';
 
 interface Props {
   title: string;
@@ -13,7 +14,7 @@ const { title, text, href } = Astro.props;
 
 <!-- Se une con el pie: ambos forman un solo bloque oscuro -->
 <section class="relative mx-2 overflow-hidden rounded-t-[32px] bg-navy text-center text-white lg:mx-5 lg:rounded-t-[40px]">
-  <img src={images.final} alt="" loading="lazy" decoding="async" class="photo absolute inset-0" />
+  <Photo src={images.final} alt="" mobile={1024} class="photo absolute inset-0" />
   <div class="absolute inset-0 bg-linear-to-b from-navy/55 to-navy"></div>
   <div class="reveal relative mx-auto flex max-w-[640px] flex-col items-center gap-5 px-5 py-28 lg:py-44">
     <h2 class="h2 lg:text-[64px] lg:leading-[64px]">{title}</h2>
